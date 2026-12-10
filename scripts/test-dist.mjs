@@ -129,6 +129,10 @@ assert.match(home,/rel="alternate" type="application\/rss\+xml"[^>]*href="https:
 assert.match(home,/<link rel="icon" type="image\/svg\+xml" sizes="any" href="\/favicon\.svg\?v=[^"]+"/);
 assert.match(home,/<link rel="icon" type="image\/png" sizes="180x180" href="\/apple-touch-icon\.png\?v=[^"]+"/);
 assert.match(home,/<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png\?v=[^"]+"/);
+assert.deepEqual(
+  readFileSync('dist/apple-touch-icon-precomposed.png'),
+  readFileSync('dist/apple-touch-icon.png'),
+);
 const status=readFileSync('dist/status/index.html','utf8');
 assert.match(status,/网站已公开上线，独立状态监测尚未接入。/);
 assert.doesNotMatch(status,/私有预览|正式上线后开放/);
