@@ -176,14 +176,14 @@ test('incomplete or non-author papers are refused', () => {
   assert.throws(() => scholarlyArticleGraph([{ ...sample, key: 'Unlisted2025', doi: '' }]));
 });
 
-test('share image dimensions match the file and site icons use the same Atlas monogram', () => {
+test('share image dimensions match the file and site icons use the same circle', () => {
   const image = readFileSync('public/assets/avatar-illustrated.webp');
   assert.deepEqual(webpSize(image), { width: shareImage.width, height: shareImage.height });
   assert.equal(shareImage.type, 'image/webp');
   assert.equal(shareImage.path, '/assets/avatar-illustrated.webp');
-  const monogramPath = /<path d="([^"]+)"/;
-  const favicon = readFileSync('public/favicon.svg', 'utf8').match(monogramPath);
-  const pinnedTab = readFileSync('public/safari-pinned-tab.svg', 'utf8').match(monogramPath);
+  const circleGeometry = /<circle (cx="[^"]+" cy="[^"]+" r="[^"]+")/;
+  const favicon = readFileSync('public/favicon.svg', 'utf8').match(circleGeometry);
+  const pinnedTab = readFileSync('public/safari-pinned-tab.svg', 'utf8').match(circleGeometry);
   assert.ok(favicon && pinnedTab);
   assert.equal(favicon[1], pinnedTab[1]);
 });
