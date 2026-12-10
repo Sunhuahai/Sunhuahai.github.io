@@ -30,6 +30,7 @@ const {
 const pageTitle = exactTitle || title === site.title ? title : `${title} · ${site.title}`;
 const canonical = canonicalUrl(Astro.url.pathname);
 const image = new URL(shareImage.path, site.url).href;
+const iconRevision = '?v=ring-2';
 const jsonLdHtml = jsonLd === undefined ? '' : serializeJsonLd(jsonLd);
 let articleDay = '';
 if (ogType === 'article') {
@@ -49,13 +50,14 @@ if (ogType === 'article') {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {robots && <meta name="robots" content={robots} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={`/favicon.ico${iconRevision}`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`/favicon-16x16.png${iconRevision}`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`/favicon-32x32.png${iconRevision}`} />
+    <link rel="icon" type="image/png" sizes="180x180" href={`/apple-touch-icon.png${iconRevision}`} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`/favicon.svg${iconRevision}`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`/apple-touch-icon.png${iconRevision}`} />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000" />
+    <link rel="mask-icon" href={`/safari-pinned-tab.svg${iconRevision}`} color="#000000" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content={title} />
     <meta property="og:site_name" content={site.title} />
