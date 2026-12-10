@@ -1,6 +1,6 @@
 # Site icon credits
 
-The site favicon and app icon use a blue circle.
+The site favicon and app icon use a white ring on a gray background.
 
 An earlier icon used the public-domain small seal glyph [File:青-seal.svg](https://commons.wikimedia.org/wiki/File:青-seal.svg) from Wikimedia Commons.
 
