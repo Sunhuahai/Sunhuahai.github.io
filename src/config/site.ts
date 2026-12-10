@@ -1,8 +1,8 @@
 /** Public identity. `title` is the wordmark; `homeTitle` is the approved document title. */
 export const site = {
- title: 'Huahai Atlas', chineseTitle: '华海图鉴', name: '孙华海', englishName: 'Huahai Sun',
+ title: 'Huahai Atlas', name: '孙华海', englishName: 'Huahai Sun',
  /** Approved homepage `<title>` / social title. Do not append the wordmark. */
- homeTitle: '孙华海 Huahai Sun · 华海图鉴',
+ homeTitle: '孙华海 Huahai Sun · 个人主页',
  url: 'https://huahaiatlas.com', subtitle: 'Physics, Mathematics & Computation',
  /** Fallback for routes without an approved description (404, status, project details, RSS). */
  description: '孙华海的学术主页：X 射线计算成像、物理约束建模与机器学习。',

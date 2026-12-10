@@ -92,7 +92,6 @@ for(const f of html){const s=readFileSync(f,'utf8');assert.doesNotMatch(s,/Alber
 assert.equal(files.filter(f=>/\.pdf$/i.test(f)).length,0);const posts=walk('src/content/posts').filter(f=>/\.mdx?$/.test(f)).filter(f=>yaml.load(readFileSync(f,'utf8').split('---')[1]).draft===false);if(site.blogEnabled){assert.ok(existsSync('dist/blog/index.html'));if(posts.length===0)assert.ok(readFileSync('dist/blog/index.html','utf8').includes('文章正在酝酿中'));}else{assert.ok(!existsSync('dist/blog'));assert.ok(!readFileSync('dist/sitemap.xml','utf8').includes('/blog/'));for(const f of html)assert.ok(!readFileSync(f,'utf8').includes('href="/blog/'),`Hidden blog link: ${f}`);}assert.equal(files.filter(f=>/^dist\/blog\/.+\/index.html$/.test(f)).length,site.blogEnabled?posts.length:0);assert.ok(!files.some(f=>f.includes('qa-math')||f.includes('qa-draft')));
 const projects=walk('src/content/projects').filter(f=>f.endsWith('.md')).map(f=>({slug:f.split('/').pop().replace(/\.md$/,''),data:yaml.load(readFileSync(f,'utf8').split('---')[1])}));
 for(const p of projects)assert.equal(existsSync(`dist/projects/${p.slug}/index.html`),p.data.public===true,`Project visibility: ${p.slug}`);
-assert.match(readFileSync('dist/index.html','utf8'),/<title>孙华海 Huahai Sun · 华海图鉴<\/title>/);
 const robots=readFileSync('dist/robots.txt','utf8');
 assert.match(robots,/Allow:\s*\//);
 assert.doesNotMatch(robots,/Disallow:\s*\/\s*$/m);
@@ -116,8 +115,8 @@ for(const [rel,description] of Object.entries(approvedDescriptions)){
 }
 assert.equal(metaContent(readFileSync('dist/blog/voice-input-revolution/index.html','utf8'),'name','description'),'语音输入真正改变的不是速度，而是把口语整理成可用文本的能力。');
 assert.equal(metaContent(readFileSync('dist/projects/scatterfusionnet/index.html','utf8'),'name','description'),site.description);
-assert.match(home,/<title>孙华海 Huahai Sun · 华海图鉴<\/title>/);
-assert.match(home,/property="og:title" content="孙华海 Huahai Sun · 华海图鉴"/);
+assert.match(home,/<title>孙华海 Huahai Sun · 个人主页<\/title>/);
+assert.match(home,/property="og:title" content="孙华海 Huahai Sun · 个人主页"/);
 assert.match(home,/property="og:site_name" content="Huahai Atlas"/);
 assert.match(home,/<span>Huahai Atlas<\/span>/);
 assert.doesNotMatch(home,/>状态</);
