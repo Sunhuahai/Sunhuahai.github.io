@@ -1,10 +1,8 @@
 # Site icon credits
 
-The site favicon / app icon uses the seal-script form of the character **青**.
+The site favicon and app icon use an original Atlas monogram.
 
-- Glyph source: [File:青-seal.svg](https://commons.wikimedia.org/wiki/File:青-seal.svg) on Wikimedia Commons (Ancient Chinese characters project; Shuowen small seal / 小篆).
-- License: Public domain (ancient script; ACC release on Commons; attribution appreciated).
-- Treatment: jade-green glyph on a pale mint ground, with a narrow outline for small sizes. The original path is retained.
+The previous icon used the public-domain small seal glyph [File:青-seal.svg](https://commons.wikimedia.org/wiki/File:青-seal.svg) from Wikimedia Commons.
 
 
 ## Contact / social icons
