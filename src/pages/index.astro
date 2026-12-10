@@ -7,3 +7,9 @@ const latestPosts=site.blogEnabled?(await getCollection('posts',p=>!p.data.draft
 <section class="research-strip"><p class="eyebrow">Research interests</p><div>{site.interests.map((s,i)=><span><small>0{i+1}</small>{s}</span>)}</div></section>
 <section class="section"><div class="section-heading"><div><p class="eyebrow">Selected research</p><h2>{site.labels.articles}</h2></div><a class="text-link" href="/publications/#articles">{site.labels.allArticles} ↗</a></div>{papers.slice(0,2).map((paper,index)=><Paper {paper} {index}/>)}</section>
 <section class:list={["closing-grid", {"single-feature": !site.blogEnabled}]}><a class="feature-link" href="/projects/"><p class="eyebrow">Published research</p><h2>{site.labels.projects} ↗</h2><p>从成像测量到统计建模，探索已发表工作中的问题与方法。</p></a>{site.blogEnabled&&<div class="feature-link"><p class="eyebrow">Notes & essays</p><h2><a href="/blog/">{site.labels.blog} ↗</a></h2>{latestPosts.length>0?<ul class="home-posts">{latestPosts.map(p=><li><a href={`/blog/${p.id}/`}>{p.data.title}<span>↗</span></a></li>)}</ul>:<p>{site.labels.emptyBlogBody}</p>}</div>}</section></Base>
+
+<style>
+  .actions {
+    margin-top: 1.25rem;
+  }
+</style>
