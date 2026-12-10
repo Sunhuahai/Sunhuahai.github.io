@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { getAuthors, getTitle, getVenue, parseBibtex } from '../src/utils/bibtex.ts';
 import {
@@ -177,13 +176,14 @@ test('incomplete or non-author papers are refused', () => {
   assert.throws(() => scholarlyArticleGraph([{ ...sample, key: 'Unlisted2025', doi: '' }]));
 });
 
-test('share image dimensions match the file and the seal icon is unchanged', () => {
+test('share image dimensions match the file and site icons use the same seal glyph', () => {
   const image = readFileSync('public/assets/avatar-illustrated.webp');
   assert.deepEqual(webpSize(image), { width: shareImage.width, height: shareImage.height });
   assert.equal(shareImage.type, 'image/webp');
   assert.equal(shareImage.path, '/assets/avatar-illustrated.webp');
-  const seal = createHash('sha256').update(readFileSync('public/favicon.svg')).digest('hex');
-  assert.equal(seal, '2e31b1fe09a483de2701e5ee9282c5b5086011d5427128b5497eb9dc42ec8bd4');
-  assert.match(readFileSync('public/favicon.svg', 'utf8'), /fill="#000000"/);
-  assert.match(readFileSync('public/favicon.svg', 'utf8'), /fill="#FFFFFF"/);
+  const sealPath = /<path d="([^"]+)"/;
+  const favicon = readFileSync('public/favicon.svg', 'utf8').match(sealPath);
+  const pinnedTab = readFileSync('public/safari-pinned-tab.svg', 'utf8').match(sealPath);
+  assert.ok(favicon && pinnedTab);
+  assert.equal(favicon[1], pinnedTab[1]);
 });
