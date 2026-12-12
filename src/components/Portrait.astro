@@ -3,32 +3,8 @@ import { site } from '../config/site';
 ---
 
 <div class="portrait">
-  <svg viewBox="-260 -230 520 460" fill="none" stroke="currentColor" aria-hidden="true">
-    <g opacity=".46" stroke-width=".8">
-      <circle r="181"></circle>
-      <circle r="210" stroke-dasharray="2 5"></circle>
-      <path d="M-237 0H237 M0 -223V223" stroke-dasharray="4 5"></path>
-      {
-        Array.from({ length: 120 }, (_, i) => (
-          <path transform={`rotate(${3 * i})`} d={i % 5 ? 'M0 185V189' : 'M0 185V196'} />
-        ))
-      }
-      <ellipse rx="246" ry="103" transform="rotate(32)"></ellipse>
-    </g>
-    <g stroke="var(--accent)">
-      <circle r="165"></circle>
-      <ellipse rx="266" ry="96" transform="rotate(-29)" opacity=".8"></ellipse>
-      <g fill="var(--accent)">
-        <circle cx="-233" cy="129" r="5"></circle>
-        <circle cx="181" cy="-105" r="4"></circle>
-        <circle cx="153" cy="96" r="3"></circle>
-        <circle cx="-128" cy="-128" r="3"></circle>
-      </g>
-      <path d="M-192 -92h20m-10 -10v20 M187 119h14m-7 -7v14"></path>
-    </g>
-  </svg>
   <img
-    src="/assets/avatar-light.webp"
+    src="/assets/avatar-cel.webp"
     width="960"
     height="960"
     alt={site.name + site.homepage.portrait}
@@ -37,18 +13,12 @@ import { site } from '../config/site';
 </div>
 <style>
   .portrait {
-    position: relative;
-    color: var(--muted);
-  }
-  svg {
-    display: block;
-    width: 100%;
+    aspect-ratio: 52 / 46;
+    display: grid;
+    place-items: center;
   }
   img {
-    position: absolute;
-    width: 60%;
-    inset: 0;
-    margin: auto;
+    width: 66%;
     border-radius: 50%;
   }
 </style>
