@@ -12,7 +12,7 @@ import { NON_DOI_DISPLAYED_JOURNAL_KEYS } from './journal-allowlist.ts';
 
 /** Existing illustrated portrait. Square, so share cards stay `summary`. */
 export const shareImage = {
-  path: '/assets/avatar-illustrated.webp',
+  path: site.portrait,
   width: 960,
   height: 960,
   type: 'image/webp',
@@ -61,7 +61,9 @@ export function personId(): string {
 
 export function personSameAs(): string[] {
   const links = site.links
-    .filter((link) => 'href' in link && typeof link.href === 'string' && /^https?:\/\//i.test(link.href))
+    .filter(
+      (link) => 'href' in link && typeof link.href === 'string' && /^https?:\/\//i.test(link.href),
+    )
     .map((link) => (link as { href: string }).href);
   // Keep ORCID first; never include email or unverified Xiaohongshu.
   const unique = [...new Set([site.orcid, ...links.filter((href) => href !== site.orcid)])];
@@ -100,7 +102,8 @@ export function scholarlyArticleNode(paper: ScholarlySource) {
   if (isAuthorizedNonDoiArticle(paper)) {
     throw new Error(`Refusing JSON-LD for non-DOI article ${paper.key}`);
   }
-  if (!DOI_RE.test(paper.doi)) throw new Error(`Refusing JSON-LD for unconfirmed DOI: ${paper.doi}`);
+  if (!DOI_RE.test(paper.doi))
+    throw new Error(`Refusing JSON-LD for unconfirmed DOI: ${paper.doi}`);
   const doi = paper.doi;
   const title = required(paper.title, 'title', doi);
   const journal = required(paper.journal, 'journal', doi);

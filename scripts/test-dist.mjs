@@ -121,7 +121,7 @@ assert.match(home,/property="og:site_name" content="Huahai Atlas"/);
 assert.match(home,/<span>Huahai Atlas<\/span>/);
 assert.doesNotMatch(home,/>状态</);
 assert.match(home,/property="og:type" content="website"/);
-assert.match(home,/property="og:image" content="https:\/\/huahaiatlas\.com\/assets\/avatar-illustrated\.webp"/);
+assert.match(home,/property="og:image" content="https:\/\/huahaiatlas\.com\/assets\/avatar-profile\.webp"/);
 assert.match(home,/property="og:image:width" content="960"/);
 assert.match(home,/property="og:image:height" content="960"/);
 assert.match(home,/name="twitter:card" content="summary"/);

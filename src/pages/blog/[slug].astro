@@ -1,6 +1,59 @@
 ---
-import Base from '../../layouts/Base.astro';import {getCollection,render} from 'astro:content';import {site} from '../../config/site';import {articlePublishedDay} from '../../utils/seo';import 'katex/dist/katex.min.css';
-export async function getStaticPaths(){return site.blogEnabled?(await getCollection('posts',p=>!p.data.draft)).map(entry=>({params:{slug:entry.id},props:{entry}})):[];}
-const {entry}=Astro.props;const {Content,headings}=await render(entry);const published=articlePublishedDay(entry.data.date);
+import 'katex/dist/katex.min.css';
+
+import { getCollection, render } from 'astro:content';
+
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { articlePublishedDay } from '../../utils/seo';
+export async function getStaticPaths() {
+  return site.blogEnabled
+    ? (await getCollection('posts', (p) => !p.data.draft)).map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+      }))
+    : [];
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const published = articlePublishedDay(entry.data.date);
 ---
-<Base title={entry.data.title} description={entry.data.description} ogType="article" publishedTime={published}><section class="page-top"><a href="/blog/">← {site.labels.back}</a><p class="eyebrow">{published} · {entry.data.tags.join(' / ')}</p><h1>{entry.data.title}</h1><p>{entry.data.description}</p></section>{entry.data.toc&&headings.length>0&&<nav class="toc" aria-label={site.labels.contents}>{headings.filter(h=>h.depth<=3).map(h=><a href={`#${h.slug}`}>{h.text}</a>)}</nav>}<article class="prose"><Content/></article></Base>
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  ogType="article"
+  publishedTime={published}
+  ><div class="reading">
+    <header class="page-top">
+      <a class="back" href="/blog/">← {site.labels.blog}</a>
+      <p class="eyebrow">{published} · {entry.data.tags.join(' / ')}</p><h1>
+        {entry.data.title}
+      </h1><p>{entry.data.description}</p>
+    </header>
+    <div class:list={['reader', { 'with-toc': entry.data.toc && toc.length > 0 }]}>
+      {
+        entry.data.toc && toc.length > 0 && (
+          <details class="contents" open>
+            <summary>{site.labels.contents}</summary>
+            <nav aria-label={site.labels.contents}>
+              {toc.map((h) => (
+                <a class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        )
+      }
+      <article class="prose">
+        <Content /><a class="back" href="/blog/">← {site.labels.blog}</a>
+      </article>
+    </div>
+  </div></Base
+>
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>('.contents');
+  if (contents && matchMedia('(max-width: 900px)').matches) contents.open = false;
+</script>

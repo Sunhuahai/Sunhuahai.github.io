@@ -1,0 +1,70 @@
+---
+import { site } from '../config/site';
+interface Props {
+  kind?: 'scatter' | 'energy';
+}
+const { kind } = Astro.props;
+const ticks = Array.from({ length: 13 }, (_, i) => i);
+---
+
+{
+  site.projectIllustrations && kind && (
+    <svg viewBox="0 0 340 190" fill="none" stroke="currentColor" aria-hidden="true">
+      <g opacity=".18" stroke-dasharray="2 5">
+        {ticks.map((i) => (
+          <path d={`M${26 + i * 24} 12v166`} />
+        ))}
+        {ticks.slice(0, 7).map((i) => (
+          <path d={`M12 ${23 + i * 24}h316`} />
+        ))}
+      </g>
+      {kind === 'scatter' ? (
+        <g>
+          {ticks.map((i) => (
+            <path opacity=".38" d={`M35 95L275 ${29 + i * 11}`} />
+          ))}
+          <circle cx="142" cy="95" r="51" fill="var(--bg)" fill-opacity=".65" />
+          <ellipse cx="132" cy="84" rx="16" ry="21" />
+          <circle cx="158" cy="112" r="12" />
+          {[270, 295].map((x) => (
+            <g>
+              {ticks.map((i) => (
+                <rect x={x} y={25 + i * 11} width="9" height="8" />
+              ))}
+            </g>
+          ))}
+          <path d="M35 95H142L295 40M142 95L295 148" stroke="var(--accent)" stroke-width="2" />
+          <circle cx="35" cy="95" r="5" fill="currentColor" />
+          <circle cx="142" cy="95" r="5" fill="var(--accent)" stroke="none" />
+        </g>
+      ) : (
+        <g>
+          <path d="M32 25V156H312" />
+          {Array.from({ length: 43 }, (_, i) => {
+            const x = 42 + i * 6;
+            const height = (i / 7) * Math.exp(1 - i / 7) * (105 - i * 2.4);
+            return <path d={`M${x} 154v-${height}`} stroke-width="4" opacity=".28" />;
+          })}
+          <path d="M42 154C72 -48 120 110 280 154" stroke-width="2" />
+          <path
+            d="M42 154C91 154 94 38 167 61S265 145 303 154"
+            stroke="var(--accent)"
+            stroke-width="2.3"
+          />
+          {[103, 155, 207, 259].map((x) => (
+            <path d={`M${x} 27V156`} stroke-dasharray="4 5" opacity=".65" />
+          ))}
+        </g>
+      )}
+    </svg>
+  )
+}
+<style>
+  svg {
+    width: 100%;
+    display: block;
+    color: var(--ink);
+    background: var(--surface);
+    padding: 4%;
+  }
+</style>

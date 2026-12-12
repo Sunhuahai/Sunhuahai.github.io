@@ -177,10 +177,10 @@ test('incomplete or non-author papers are refused', () => {
 });
 
 test('share image dimensions match the file and site icons use the same ring', () => {
-  const image = readFileSync('public/assets/avatar-illustrated.webp');
+  const image = readFileSync('public/assets/avatar-profile.webp');
   assert.deepEqual(webpSize(image), { width: shareImage.width, height: shareImage.height });
   assert.equal(shareImage.type, 'image/webp');
-  assert.equal(shareImage.path, '/assets/avatar-illustrated.webp');
+  assert.equal(shareImage.path, '/assets/avatar-profile.webp');
   const ringGeometry = /<circle (cx="[^"]+" cy="[^"]+" r="[^"]+" fill="none" stroke-width="[^"]+")/;
   const favicon = readFileSync('public/favicon.svg', 'utf8').match(ringGeometry);
   const pinnedTab = readFileSync('public/safari-pinned-tab.svg', 'utf8').match(ringGeometry);

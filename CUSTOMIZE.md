@@ -16,3 +16,11 @@ research interests. Edit `homepage` for the introduction and section headings.
 Keep `homepage.topics` in the same order as `interests` and the drawings in
 `TopicArt.astro`. The homepage lists the first two papers, up to three public
 projects and, when `blogEnabled` is true, the latest three published posts.
+
+### Interior pages
+
+Set `portrait` in `src/config/site.ts` to change the homepage and About portrait.
+Use a 960 × 960 WebP as this also supplies the sharing image. Set `projectIllustrations` to false to
+hide the conceptual diagrams. Project frontmatter accepts an optional `summary`
+and an optional `diagram` (`scatter` or `energy`). The page supplies the title
+and linked publication, so start the Markdown body with the project description.

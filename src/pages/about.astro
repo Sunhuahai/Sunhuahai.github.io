@@ -1,47 +1,72 @@
 ---
-import Base from '../layouts/Base.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import {site} from '../config/site';
-import {personJsonLd} from '../utils/seo';
-import {Content as Chinese} from '../content/about-zh.md';
-import {Content as English} from '../content/about-en.md';
+import { site } from '../config/site';
+import { Content as English } from '../content/about-en.md';
+import { Content as Chinese } from '../content/about-zh.md';
+import Base from '../layouts/Base.astro';
+import { personJsonLd } from '../utils/seo';
 ---
-<Base title="关于" description={site.pages.about} jsonLd={personJsonLd()}>
-  <section class="page-top">
-    <p class="eyebrow">About</p>
-    <h1>{site.name}<span class="subtitle">{site.englishName}</span></h1>
-    <p>{site.role}</p>
+
+<Base title={site.homepage.about} description={site.pages.about} jsonLd={personJsonLd()}>
+  <section class="page-top bio-top">
+    <div>
+      <p class="eyebrow">{site.sections.about}</p>
+      <h1>{site.name}<span class="subtitle">{site.englishName}</span></h1>
+      <p>{site.role}</p><SocialLinks />
+    </div><img
+      class="about-portrait"
+      src={site.portrait}
+      width="400"
+      height="400"
+      alt={site.name + site.homepage.portrait}
+    />
   </section>
   <div class="about-grid">
     <article class="prose">
-      <Chinese/>
-      <h2>教育经历</h2>
+      <Chinese />
+      <h2>{site.sections.education}</h2>
       <ol class="timeline">
-        <li><span>2023 — 至今</span><strong>清华大学</strong><p>核科学与技术 · 博士研究生</p></li>
-        <li><span>2019 — 2023</span><strong>清华大学</strong><p>工程物理 · 本科</p></li>
+        <li>
+          <span>2023 — 至今</span><strong>{site.sections.university}</strong><p>
+            {site.sections.doctorate}
+          </p>
+        </li>
+        <li>
+          <span>2019 — 2023</span><strong>{site.sections.university}</strong><p>
+            {site.sections.bachelor}
+          </p>
+        </li>
       </ol>
-      <h2 lang="en">Honors & Awards</h2>
+      <h2>{site.sections.awards} <small lang="en">{site.sections.honors}</small></h2>
       <ol class="timeline">
-        <li lang="zh-CN"><span>2026–2027</span><p>一等奖学金</p></li>
-        <li lang="en"><span>2026</span><p>Selected for the Young Science and Technology Talent Development Program, China Association for Science and Technology (CAST).</p></li>
-        <li lang="en"><span>2026</span><p>Outstanding Presentation Recommendation, Young Scholars Forum.</p></li>
-        <li lang="zh-CN"><span>2025–2026</span><p>二等奖学金</p></li>
-        <li lang="zh-CN"><span>2024–2025</span><p>二等奖学金</p></li>
-        <li lang="zh-CN"><span>2023–2024</span><p>三等奖学金</p></li>
-        <li lang="zh-CN"><span>2022</span><p>学业优秀奖</p></li>
-        <li lang="zh-CN"><span>2020</span><p>学业优秀奖</p></li>
+        {
+          site.honors.map((item) => (
+            <li lang={item.lang}>
+              <>
+                <span>{item.year}</span>
+                <p>{item.title}</p>
+              </>
+            </li>
+          ))
+        }
       </ol>
-      <h2 lang="en">Biography</h2>
+      <h2 lang="en">{site.sections.biography}</h2>
       <div lang="en">
-        <p>{site.englishBio}</p>
-        <English/>
+        <English />
       </div>
     </article>
     <aside>
-      <img class="about-portrait" src="/assets/avatar-illustrated.webp" width="400" height="400" alt="孙华海的个人肖像"/>
-      <SocialLinks />
-      <p class="eyebrow">Research interests</p>
-      <ul class="interests">{site.interests.map(s=><li>{s}</li>)}</ul>
+      <p class="eyebrow">{site.homepage.interestsEn}</p>
+      <ul class="interests">
+        {
+          site.interests.map((s, i) => (
+            <li>
+              <strong>{site.homepage.topics[i]}</strong>
+              {s}
+            </li>
+          ))
+        }
+      </ul>
     </aside>
   </div>
 </Base>
