@@ -1,0 +1,70 @@
+---
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+const steps = Array.from({ length: 7 }, (_, i) => i);
+---
+
+<svg
+  viewBox="0 0 80 60"
+  width="76"
+  height="57"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.1"
+  aria-hidden="true"
+>
+  {
+    index === 0 && (
+      <g>
+        {steps.map((i) => (
+          <path d={`M9 30 L64 ${9 + i * 7}`} stroke="var(--accent)" />
+        ))}
+        <ellipse cx="42" cy="30" rx="10" ry="21" />
+        <ellipse cx="48" cy="30" rx="10" ry="21" />
+        <path d="M65 6 Q79 30 65 54 M69 4 Q83 30 69 56" />
+        <circle cx="9" cy="30" r="3" fill="currentColor" />
+      </g>
+    )
+  }
+  {
+    index === 1 && (
+      <g>
+        {steps.map((i) => (
+          <path d={`M5 ${10 + i * 6.7} Q23 ${10 + i * 6.7} 40 30 T75 ${50 - i * 6.7}`} />
+        ))}
+        <ellipse cx="40" cy="30" rx="8" ry="25" stroke="var(--accent)" stroke-width="1.6" />
+        <circle cx="40" cy="30" r="3" fill="var(--accent)" stroke="none" />
+      </g>
+    )
+  }
+  {
+    index === 2 && (
+      <g transform="rotate(-24 40 30)">
+        {steps.map((i) => (
+          <ellipse cx={44 - i} cy="30" rx={4 + i * 4.8} ry={2 + i * 3.2} />
+        ))}
+        <path stroke="var(--accent)" stroke-width="2" d="M17 17 L30 39 35 24 44 30" />
+        <circle cx="44" cy="30" r="3" fill="var(--accent)" stroke="none" />
+      </g>
+    )
+  }
+  {
+    index === 3 && (
+      <g>
+        {[0, 1, 2].map((i) =>
+          [0, 1, 2, 3].map((j) => (
+            <path opacity=".65" d={`M10 ${12 + i * 18} L40 ${6 + j * 16} L70 ${12 + i * 18}`} />
+          )),
+        )}
+        {[10, 70].map((x) =>
+          [12, 30, 48].map((y) => <circle cx={x} cy={y} r="4" fill="var(--bg)" />),
+        )}
+        {[6, 22, 38, 54].map((y) => (
+          <circle cx="40" cy={y} r="4" stroke="var(--accent)" fill="var(--bg)" />
+        ))}
+      </g>
+    )
+  }
+</svg>

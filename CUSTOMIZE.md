@@ -8,3 +8,11 @@ Theme uses CSS variables and data-theme, responsive navigation with keyboard sup
 No analytics, comments, newsletter, email, GitHub identity, citation metrics or remote fonts.
 
 Blog visibility: `src/config/site.ts` → `blogEnabled`. False removes navigation, home article links, blog index/detail routes and sitemap entries. Article source files remain unchanged. Set true and redeploy to restore.
+
+### Homepage
+
+In `src/config/site.ts`, set `showHomeTopics` to false to hide the illustrated
+research interests. Edit `homepage` for the introduction and section headings.
+Keep `homepage.topics` in the same order as `interests` and the drawings in
+`TopicArt.astro`. The homepage lists the first two papers, up to three public
+projects and, when `blogEnabled` is true, the latest three published posts.
