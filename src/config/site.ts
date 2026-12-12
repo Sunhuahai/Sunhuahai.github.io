@@ -96,6 +96,12 @@ export const site = {
     { lang: 'zh-CN', year: '2025–2026', title: '二等奖学金' },
     { lang: 'zh-CN', year: '2024–2025', title: '二等奖学金' },
     { lang: 'zh-CN', year: '2023–2024', title: '三等奖学金' },
+    {
+      featured: true,
+      lang: 'en',
+      year: '2023',
+      title: 'Excellent Oral Presentation Award, ICSIA 2023.',
+    },
     { lang: 'zh-CN', year: '2022', title: '学业优秀奖' },
     { lang: 'zh-CN', year: '2020', title: '学业优秀奖' },
   ],
@@ -113,6 +119,8 @@ export const site = {
     honors: 'Honors & Awards',
   },
   labels: {
+    presenter: '报告人',
+    conferenceLink: '会议信息 ↗',
     skip: '跳至内容',
     theme: '切换深浅色主题',
     menu: '导航菜单',

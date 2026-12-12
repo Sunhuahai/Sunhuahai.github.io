@@ -5,7 +5,7 @@ for(const r of ['index.html','about/index.html','publications/index.html','proje
 const pub=readFileSync('dist/publications/index.html','utf8');
 const articleClasses=[...pub.matchAll(/<article class="([^"]*)"/g)].map((m)=>m[1]);
 assert.equal(articleClasses.filter((c)=>c==='paper').length,4);
-assert.equal(articleClasses.filter((c)=>c==='paper conference').length,2);
+assert.equal(articleClasses.filter((c)=>c==='paper conference').length,3);
 assert.match(pub,/id="articles"/);
 assert.match(pub,/id="conferences"/);
 assert.match(pub,/>科研</);
@@ -50,7 +50,11 @@ assert.match(pub,/中国体视学与图像分析/);
 assert.match(pub,/30\(4\), 397–405 · 2025/);
 assert.match(pub,/期刊文章 · 中文/);
 assert.match(pub,/4 篇正式发表期刊文章/);
-assert.match(pub,/2 条会议记录/);
+assert.match(pub,/3 条会议记录/);
+assert.match(pub,/Research on Dynamic Dual-energy Spectral CT Technology/);
+assert.match(pub,/报告人 · <\/span>\s*<strong>Huahai Sun<\/strong>/);
+assert.match(pub,/October 27–30, 2023/);
+assert.match(pub,/Xi’an, China/);
 assert.doesNotMatch(pub,/10\.13505|chndoi\.org|https:\/\/doi\.org\/(?:undefined|"|\s)/);
 const bibOut=readFileSync('dist/publications.bib','utf8');
 const cssMar=bibOut.split('@article{Li2025CssMar')[1]?.split('@article{')[0]??'';
@@ -58,6 +62,7 @@ assert.ok(cssMar.includes('language = {zh}'));
 assert.doesNotMatch(cssMar,/\bdoi\b|\burl\b/i);
 assert.doesNotMatch(bibOut,/10\.13505|chndoi\.org/);
 const honors=[
+  'Excellent Oral Presentation Award, ICSIA 2023.',
   'Selected for the Young Science and Technology Talent Development Program, China Association for Science and Technology (CAST).',
   'Outstanding Presentation Recommendation, Young Scholars Forum.',
 ];
@@ -158,7 +163,7 @@ assert.equal(JSON.stringify(homeLd).includes('ScholarlyArticle'),false);
 const pubLd=jsonLd(pub);
 const pubArticles=pubLd.flatMap(doc=>doc['@graph']??[]).filter(node=>node['@type']==='ScholarlyArticle');
 assert.deepEqual(pubArticles.map(article=>article.identifier.value).sort(),['10.1088/1361-6560/ad6eda','10.1088/1361-6560/ae6af7','10.1177/08953996261439069']);
-assert.equal(JSON.stringify(pubLd).includes('DiffuCoCT'),false);
+assert.doesNotMatch(JSON.stringify(pubLd), /ICSIA|Dynamic Dual-energy Spectral CT Technology|DiffuCoCT/);
 assert.equal(JSON.stringify(pubLd).includes('10.1117'),false);
 assert.equal(JSON.stringify(pubLd).includes('10.13505'),false);
 assert.equal(JSON.stringify(pubLd).includes('CSS-MAR'),false);

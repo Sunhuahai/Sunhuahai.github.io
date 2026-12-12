@@ -1,10 +1,12 @@
-import raw from '../data/conferences.yml?raw';
 import yaml from 'js-yaml';
+
+import raw from '../data/conferences.yml?raw';
 
 export type ConferenceType = 'oral' | 'poster' | 'proceedings';
 
 export type Conference = {
   authors: string[];
+  presenterOnly?: boolean;
   title: string;
   event: string;
   location: string;
@@ -15,7 +17,7 @@ export type Conference = {
   note?: string;
 };
 
-type FileShape = {records?: Conference[]};
+type FileShape = { records?: Conference[] };
 
 const data = yaml.load(raw) as FileShape | null;
 export const conferences: Conference[] = Array.isArray(data?.records) ? data!.records! : [];

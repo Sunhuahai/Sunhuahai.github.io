@@ -42,10 +42,17 @@ test('reject moving the Chinese article evidence off the authorized host',()=>{
   const changed=proof.replaceAll('https://www.chndoi.org/Resolution/Handler?doi=10.13505/j.1007-1482.2025.30.04.006','https://example.org/record');
   assert.throws(()=>validate(bib,changed,bib,changed));
 });
-test('live conference records keep the oral talk and add only the authorized poster',()=>{
+test('live conference records include two oral presentations and one poster',()=>{
   const records=validateConferences(readFileSync('src/data/conferences.yml','utf8'));
-  assert.equal(records.length,2);
-  const oral=records.find(r=>r.type==='oral');
+  assert.equal(records.length,3);
+  const icsia=records.find(r=>r.event.includes('ICSIA 2023'));
+  assert.ok(icsia);
+  assert.equal(icsia.type,'oral');
+  assert.equal(icsia.title,'Research on Dynamic Dual-energy Spectral CT Technology');
+  assert.deepEqual(icsia.authors,['Huahai Sun']);
+  assert.equal(parseConferenceDate(icsia.date)?.label,'October 27–30, 2023');
+  assert.equal(icsia.url,'https://www.tscss.org.cn/a100.html');
+  const oral=records.find(r=>r.type==='oral' && r.event.includes('Fully3D'));
   assert.ok(oral);
   assert.equal(oral.title,'DiffuCoCT: Dual-Domain Collaborative Diffusion Network for Dual-Detector CT Scatter Correction');
   assert.equal(oral.date,'2025-05');

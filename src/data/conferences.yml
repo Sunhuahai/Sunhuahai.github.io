@@ -22,3 +22,13 @@ records:
     type: oral
     url: "https://hqlab.sjtu.edu.cn/fully3d-2025/program"
     note: "Official Fully3D 2025 oral program listing. No DOI found for this title."
+  # The award certificate identifies the presenter only. The society report confirms the event.
+  - authors:
+      - Huahai Sun
+    presenterOnly: true
+    title: "Research on Dynamic Dual-energy Spectral CT Technology"
+    event: "16th International Congress for Stereology and Image Analysis (ICSIA 2023)"
+    location: "Xi’an, China"
+    date: "2023-10-27/2023-10-30"
+    type: oral
+    url: "https://www.tscss.org.cn/a100.html"
