@@ -6,6 +6,7 @@ import rehypeKatex from 'rehype-katex';
 import Icons from 'unplugin-icons/vite';
 export default defineConfig({
  site: 'https://huahaiatlas.com', output: 'static', trailingSlash: 'always',
+ redirects: { '/about/': '/' },
  integrations: [mdx()],
  markdown: { processor: unified({remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex]}),
  shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } } },

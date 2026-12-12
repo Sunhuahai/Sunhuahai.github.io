@@ -11,7 +11,6 @@ export const site = {
   description: '孙华海的学术主页：X 射线计算成像、物理约束建模与机器学习。',
   pages: {
     home: '孙华海（Huahai Sun）的学术主页，收录期刊文章、会议记录、研究项目与博客。',
-    about: '了解孙华海（Huahai Sun）的研究方向与学术背景。',
     publications: '孙华海的期刊文章与会议记录，包含口头报告、海报及会议论文。',
     projects: '孙华海的公开研究项目及相关学术成果。',
     blog: '孙华海的研究笔记与随笔。',
@@ -44,7 +43,6 @@ export const site = {
   math: true,
   nav: [
     { label: '首页', href: '/' },
-    { label: '关于', href: '/about/' },
     { label: '科研', href: '/publications/' },
     { label: '项目', href: '/projects/' },
     { label: '博客', href: '/blog/' },
@@ -58,10 +56,10 @@ export const site = {
   /** Show bilingual research topics with scientific line drawings on the homepage. */
   showHomeTopics: true,
   homepage: {
-    about: '关于我',
+    researchLink: '查看科研成果',
     portrait: '个人肖像',
     intro:
-      '我在清华大学攻读核科学与技术博士学位，研究如何结合成像物理、统计建模与机器学习，让 X 射线 CT 定量成像更可靠、更高效。我也关注大模型推理与高效计算系统。',
+      '我于 2019 年进入清华大学学习工程物理，2023 年起在清华攻读核科学与技术博士学位。我研究如何结合成像物理、统计建模与机器学习，让 X 射线 CT 定量成像更可靠、更高效。我也关注大模型推理与高效计算系统。',
     interests: '研究方向',
     interestsEn: 'Research interests',
     topics: [
@@ -79,15 +77,18 @@ export const site = {
   portrait: '/assets/avatar-profile.webp',
   /** Show the project illustrations in the index and detail pages. */
   projectIllustrations: true,
+  /** Only featured academic honors appear on the research page. */
   honors: [
     { lang: 'zh-CN', year: '2026–2027', title: '一等奖学金' },
     {
+      featured: true,
       lang: 'en',
       year: '2026',
       title:
         'Selected for the Young Science and Technology Talent Development Program, China Association for Science and Technology (CAST).',
     },
     {
+      featured: true,
       lang: 'en',
       year: '2026',
       title: 'Outstanding Presentation Recommendation, Young Scholars Forum.',
@@ -101,21 +102,15 @@ export const site = {
   sections: {
     articleCount: '篇正式发表期刊文章',
     conferenceCount: '条会议记录',
-    about: 'About',
     research: 'Research',
     articles: 'Journal articles',
     conferences: 'Conferences',
     projects: 'Research projects',
     blog: '博客',
     navigation: '页面栏目',
-    education: '教育经历',
-    awards: '荣誉与奖励',
-    biography: 'Biography',
+    awards: '学术荣誉',
     publication: '相关论文',
     honors: 'Honors & Awards',
-    university: '清华大学',
-    doctorate: '核科学与技术 · 博士研究生',
-    bachelor: '工程物理 · 本科',
   },
   labels: {
     skip: '跳至内容',

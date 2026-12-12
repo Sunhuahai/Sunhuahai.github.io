@@ -54,7 +54,8 @@ const lists = [
     <div class="details">
       <p>{copy.intro}</p>
       <div class="contact">
-        <a class="about" href="/about/">{copy.about} <span>→</span></a><SocialLinks />
+        <a class="research-link" href="/publications/">{copy.researchLink} <span>→</span></a
+        ><SocialLinks />
       </div>
     </div>
   </section>
@@ -187,17 +188,17 @@ const lists = [
     margin-top: 32px;
     flex-wrap: wrap;
   }
-  .about {
+  .research-link {
     background: var(--ink);
     color: var(--bg);
     border-radius: 30px;
     padding: 7px 21px;
     font-size: 0.86rem;
   }
-  .about span {
+  .research-link span {
     margin-left: 14px;
   }
-  .about:hover {
+  .research-link:hover {
     background: var(--text);
     color: var(--bg);
   }
@@ -361,10 +362,10 @@ const lists = [
       width: 32px;
       height: 32px;
     }
-    .about {
+    .research-link {
       padding: 5px 12px;
     }
-    .about span {
+    .research-link span {
       margin-left: 4px;
     }
     h2 {
@@ -400,7 +401,7 @@ const lists = [
     .contact {
       gap: 9px;
     }
-    .about span {
+    .research-link span {
       display: none;
     }
     .affiliation {
@@ -408,7 +409,7 @@ const lists = [
       text-wrap: balance;
     }
   }
-  @media (max-width: 340px) {
+  @media (max-width: 410px) {
     .contact {
       flex-direction: column;
       align-items: start;

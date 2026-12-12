@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { conferences } from '../../utils/conferences';
 import { papers } from '../../utils/publications';
 import { scholarlyArticleGraph } from '../../utils/seo';
+const honors = site.honors.filter((item) => 'featured' in item && item.featured);
 const years = [...new Set(papers.map((p) => p.year))];
 ---
 
@@ -54,6 +55,23 @@ const years = [...new Set(papers.map((p) => p.year))];
         {conferences.map((item, index) => (
           <Conference {item} {index} />
         ))}
+      </section>
+    )
+  }
+  {
+    honors.length > 0 && (
+      <section class="research-section" id="honors">
+        <h2>
+          {site.sections.awards} <small lang="en">{site.sections.honors}</small>
+        </h2>
+        <ol class="timeline">
+          {honors.map((item) => (
+            <li lang={item.lang}>
+              <span>{item.year}</span>
+              <p>{item.title}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     )
   }

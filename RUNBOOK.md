@@ -2,7 +2,7 @@
 
 ## 内容更新
 
-- 简介与导航：`src/config/site.ts`；关于页正文：`src/content/about-zh.md` / `about-en.md`。待确认的邮箱、GitHub、导师不填。
+- 首页简介、教育经历与导航维护在 `src/config/site.ts`，科研页仅展示标有 `featured: true` 的学术荣誉。原关于页跳转至首页，中英文简介保留在 `src/content/about-zh.md` 和 `about-en.md`。待确认的邮箱、GitHub、导师不填。
 - 新增正式论文：遵循 PUBLICATION_POLICY.md；首版白名单是严格 3 篇，新增需核验并明确批准扩展。禁止以审稿或仅录用材料扩充。
 - 项目：`src/content/projects/<slug>.md`，包含 title/slug/publication_key/category/year/public，必须关联白名单论文。仅使用可公开概述。
 - 博客：`src/content/posts/<slug>.md` 或 mdx，frontmatter 如下。正文支持数学公式、Shiki 代码块、目录和标签。draft 为 true 不生成路由；确认可公开后改为 false。
